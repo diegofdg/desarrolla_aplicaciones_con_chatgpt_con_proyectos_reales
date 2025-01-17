@@ -22,33 +22,59 @@ root = tk.Tk()
 root.title("Conversor de Unidades")
 root.geometry("400x400")
 root.resizable(False, False)
-root.configure(bg="#f4f6fb")
+root.configure(bg="#0f0f0f")
 
 # Estilos
 style = ttk.Style(root)
 style.theme_use("clam")
 
-style.configure("Title.TLabel",
-                font=("Segoe UI", 20, "bold"),
-                background="#f4f6fb",
-                foreground="#2c2c2c")
+style.configure(
+  "Title.TLabel",
+  font=("Segoe UI", 20, "bold"),
+  background="#0f0f0f",
+  foreground="#00e676"
+)
 
-style.configure("Label.TLabel",
-                font=("Segoe UI", 11),
-                background="#f4f6fb",
-                foreground="#555")
+style.configure(
+  "Label.TLabel",
+  font=("Segoe UI", 11),
+  background="#0f0f0f",
+  foreground="#cccccc"
+)
 
-style.configure("Convert.TButton",
-                font=("Segoe UI", 12, "bold"),
-                foreground="white",
-                background="#4f6df5",
-                padding=12)
+style.configure(
+  "Convert.TButton",
+  font=("Segoe UI", 12, "bold"),
+  foreground="#0f0f0f",
+  background="#00e676",
+  padding=(20, 10),
+  borderwidth=0,
+  focusthickness=0
+)
 
-style.map("Convert.TButton",
-          background=[("active", "#3d5be0")])
+style.map(
+  "Convert.TButton",
+  background=[
+    ("active", "#00c853"),
+    ("pressed", "#00b248")
+  ]
+)
 
-style.configure("Result.TEntry",
-                font=("Segoe UI", 12))
+style.configure(
+  "Result.TEntry",
+  font=("Segoe UI", 12),
+  fieldbackground="#1c1c1c",
+  foreground="#00e676",
+  borderwidth=0
+)
+
+style.configure(
+  "TEntry",
+  fieldbackground="#1c1c1c",
+  foreground="white",
+  borderwidth=0,
+  padding=6
+)
 
 # Variables
 resultado_var = tk.StringVar()
@@ -62,17 +88,17 @@ ttk.Label(
   frame,
   text="Conversor de Unidades",
   style="Title.TLabel"
-).pack(pady=(0, 20))
+).pack(pady=(0, 25))
 
 # Input
 ttk.Label(
   frame,
   text="Kilómetros",
   style="Label.TLabel"
-).pack(anchor="center")
+).pack()
 
 entry_km = ttk.Entry(frame, width=26, justify="center")
-entry_km.pack(pady=8)
+entry_km.pack(pady=10)
 
 # Botón
 ttk.Button(
@@ -80,7 +106,7 @@ ttk.Button(
   text="Convertir a Millas",
   command=convertir,
   style="Convert.TButton"
-).pack(pady=20)
+).pack(pady=25)
 
 # Resultado
 ttk.Entry(
@@ -90,7 +116,7 @@ ttk.Entry(
   width=26,
   justify="center",
   style="Result.TEntry"
-).pack(pady=5)
+).pack(pady=10)
 
 entry_km.focus()
 root.mainloop()

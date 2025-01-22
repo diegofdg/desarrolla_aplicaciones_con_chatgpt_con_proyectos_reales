@@ -1,4 +1,11 @@
-nombre,edad,ciudad
-Juan,30,Buenos Aires
-Ana,25,Córdoba
-Pedro,40,Mendoza
+nombre,apellido,telefono,correo
+Juan,Perez,1152345678,juan.perez@email.com
+Maria,Gomez,1167894321,maria.gomez@email.com
+Lucas,Martinez,1134567890,lucas.martinez@email.com
+Sofia,Ramirez,1176543210,sofia.ramirez@email.com
+Diego,Fernandez,1145678901,diego.fernandez@email.com
+Valentina,Lopez,1198765432,valentina.lopez@email.com
+Martin,Sosa,1122334455,martin.sosa@email.com
+Camila,Torres,1188997766,camila.torres@email.com
+Nicolas,Diaz,1177112233,nicolas.diaz@email.com
+Lucia,Castro,1166009988,lucia.castro@email.com

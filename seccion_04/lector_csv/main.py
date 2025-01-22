@@ -4,16 +4,20 @@ import csv
 BASE_DIR = os.path.dirname(__file__)
 archivo_origen = os.path.join(BASE_DIR, "datos.csv")
 
-# Leyendo línea por línea
-with open(archivo_origen, newline="", encoding="utf-8") as archivo:
-  lector = csv.reader(archivo)
-
-  for fila in lector:
-    print(fila)
-
-# Leyendo como un diccionario
+# Abrir archivo CSV
 with open(archivo_origen, newline="", encoding="utf-8") as archivo:
   lector = csv.DictReader(archivo)
+  correos = []
 
   for fila in lector:
-    print(fila["nombre"], fila["edad"], fila["ciudad"])
+    correos.append(fila["correo"])
+
+# Mostrar resultados
+print("Correos encontrados:")
+for correo in correos:
+  print(correo)
+
+# Contar correos
+cantidad = len(correos)
+
+print(f"\n🔢 Cantidad total de correos: {cantidad}")

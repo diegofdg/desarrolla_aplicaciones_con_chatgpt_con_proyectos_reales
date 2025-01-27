@@ -1,0 +1,47 @@
+body {
+  background: #0f172a;
+  color: white;
+  font-family: Segoe UI;
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.chat-container {
+  width: 600px;
+  background: #020617;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+#chat {
+  height: 400px;
+  overflow: auto;
+  background: #020617;
+  padding: 15px;
+}
+
+.user {
+  color: #22c55e;
+  margin: 10px 0;
+}
+
+.bot {
+  color: #38bdf8;
+  margin: 10px 0;
+}
+
+input {
+  width: 80%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  width: 18%;
+  background: #22c55e;
+  border: none;
+  color: white;
+  border-radius: 8px;
+}

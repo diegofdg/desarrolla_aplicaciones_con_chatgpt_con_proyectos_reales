@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Generar PDF</title>
+
+  <style>
+    body {
+      font-family: Segoe UI;
+      background: #111;
+      color: white;
+      display: flex;
+      justify-content: center;
+      padding-top: 60px;
+    }
+
+    .container {
+      background: #1e1e1e;
+      padding: 25px;
+      border-radius: 10px;
+      width: 350px;
+    }
+
+    input,
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: none;
+    }
+
+    button {
+      background: #00c853;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h2>Formulario Personal</h2>
+
+    <form action="/generar_pdf" method="post">
+
+      <input name="nombre" placeholder="Nombre" required>
+      <input name="apellido" placeholder="Apellido" required>
+      <input name="edad" placeholder="Edad" required>
+      <input name="telefono" placeholder="Telefono" required>
+
+      <button>Generar PDF</button>
+
+    </form>
+
+  </div>
+
+</body>
+
+</html>

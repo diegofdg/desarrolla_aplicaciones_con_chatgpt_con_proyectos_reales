@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Búsqueda en Tiempo Real</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    input {
+      padding: 8px;
+      width: 250px;
+      margin-bottom: 10px;
+    }
+
+    li {
+      margin: 4px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Búsqueda en tiempo real</h2>
+
+  <input type="text" id="busqueda" placeholder="Buscar elemento...">
+
+  <ul id="lista">
+    <li>Manzana</li>
+    <li>Banana</li>
+    <li>Naranja</li>
+    <li>Pera</li>
+    <li>Mango</li>
+    <li>Frutilla</li>
+    <li>Kiwi</li>
+  </ul>
+
+  <script>
+    const input = document.getElementById("busqueda");
+    const items = document.querySelectorAll("#lista li");
+
+    input.addEventListener("input", function () {
+      const texto = input.value.toLowerCase();
+
+      items.forEach(item => {
+        const contenido = item.textContent.toLowerCase();
+        item.style.display = contenido.includes(texto) ? "" : "none";
+      });
+    });
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Cuenta Regresiva</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    .timer {
+      font-size: 28px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Cuenta regresiva</h2>
+  <div class="timer" id="timer">Cargando...</div>
+
+  <script>
+    // 👉 Definí la fecha objetivo (AÑO-MES-DIA HORA:MIN:SEG)
+    const fechaObjetivo = new Date("2026-02-09T07:00:00").getTime();
+
+    const timer = document.getElementById("timer");
+
+    const intervalo = setInterval(() => {
+      const ahora = new Date().getTime();
+      const diferencia = fechaObjetivo - ahora;
+
+      if (diferencia <= 0) {
+        clearInterval(intervalo);
+        timer.textContent = "¡Tiempo finalizado!";
+        return;
+      }
+
+      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diferencia / (1000 * 60)) % 60);
+      const segundos = Math.floor((diferencia / 1000) % 60);
+
+      timer.textContent =
+        `${dias}d ${horas}h ${minutos}m ${segundos}s`;
+    }, 1000);
+  </script>
+
+</body>
+
+</html>

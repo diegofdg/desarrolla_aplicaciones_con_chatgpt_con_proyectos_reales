@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Piedra Papel Tijera</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+  <div class="container text-center mt-5">
+    <h1 class="mb-4">Piedra 🪨 Papel 📄 Tijera ✂️</h1>
+
+    <div class="mb-3">
+      <button class="btn btn-primary m-2 opcion" data-eleccion="piedra">🪨 Piedra</button>
+      <button class="btn btn-success m-2 opcion" data-eleccion="papel">📄 Papel</button>
+      <button class="btn btn-danger m-2 opcion" data-eleccion="tijera">✂️ Tijera</button>
+    </div>
+
+    <div class="card p-3 mt-4">
+      <p id="usuario">Tu elección: -</p>
+      <p id="pc">Computadora: -</p>
+      <h4 id="resultado">Resultado: -</h4>
+
+      <hr>
+
+      <h5>Marcador</h5>
+      <p>Jugador: <span id="puntosJugador">0</span></p>
+      <p>Computadora: <span id="puntosPC">0</span></p>
+    </div>
+  </div>
+
+  <script>
+    const botones = document.querySelectorAll(".opcion");
+    const usuarioTexto = document.getElementById("usuario");
+    const pcTexto = document.getElementById("pc");
+    const resultadoTexto = document.getElementById("resultado");
+
+    const puntosJugadorTexto = document.getElementById("puntosJugador");
+    const puntosPCTexto = document.getElementById("puntosPC");
+
+    let puntosJugador = 0;
+    let puntosPC = 0;
+
+    const opciones = ["piedra", "papel", "tijera"];
+
+    botones.forEach(boton => {
+      boton.addEventListener("click", () => {
+        const eleccionUsuario = boton.dataset.eleccion;
+        const eleccionPC = opciones[Math.floor(Math.random() * 3)];
+
+        usuarioTexto.textContent = "Tu elección: " + eleccionUsuario;
+        pcTexto.textContent = "Computadora: " + eleccionPC;
+
+        const resultado = determinarGanador(eleccionUsuario, eleccionPC);
+        resultadoTexto.textContent = "Resultado: " + resultado;
+
+        if (resultado === "Ganaste 🎉") {
+          puntosJugador++;
+        } else if (resultado === "Perdiste 😢") {
+          puntosPC++;
+        }
+
+        puntosJugadorTexto.textContent = puntosJugador;
+        puntosPCTexto.textContent = puntosPC;
+      });
+    });
+
+    function determinarGanador(usuario, pc) {
+      if (usuario === pc) return "Empate 🤝";
+
+      if (
+        (usuario === "piedra" && pc === "tijera") ||
+        (usuario === "papel" && pc === "piedra") ||
+        (usuario === "tijera" && pc === "papel")
+      ) {
+        return "Ganaste 🎉";
+      }
+
+      return "Perdiste 😢";
+    }
+  </script>
+
+</body>
+
+</html>

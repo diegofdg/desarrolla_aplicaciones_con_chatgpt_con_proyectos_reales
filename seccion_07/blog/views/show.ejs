@@ -1,0 +1,25 @@
+<div class="card shadow">
+  <div class="card-body">
+
+    <h1 class="mb-3"><%= post.title %></h1>
+
+    <p class="fs-5"><%= post.content %></p>
+
+    <hr>
+
+    <div class="d-flex gap-2">
+      <a href="/posts/<%= post.id %>/edit" class="btn btn-warning">
+        Editar
+      </a>
+
+      <form method="POST" action="/posts/<%= post.id %>/delete">
+        <button class="btn btn-danger">Eliminar</button>
+      </form>
+
+      <a href="/" class="btn btn-secondary ms-auto">
+        Volver
+      </a>
+    </div>
+
+  </div>
+</div>

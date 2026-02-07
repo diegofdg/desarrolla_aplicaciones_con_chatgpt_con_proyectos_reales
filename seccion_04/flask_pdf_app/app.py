@@ -36,8 +36,9 @@ def generar_pdf():
   pdf.cell(0, 10, f"Telefono: {telefono}", ln=True)
 
   # Guardar en memoria
-  buffer = BytesIO()
-  pdf.output(buffer)
+  pdf_bytes = pdf.output(dest="S").encode("latin-1")
+
+  buffer = BytesIO(pdf_bytes)
   buffer.seek(0)
 
   return send_file(

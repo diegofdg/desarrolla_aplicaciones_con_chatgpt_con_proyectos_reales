@@ -1,8 +1,14 @@
+import os
 from flask import Flask, render_template, request, redirect, url_for
 import sqlite3
 
+BASE_DIR = os.path.dirname(__file__)
+
+
+
 app = Flask(__name__)
-DB = "database.db"
+DB = os.path.join(BASE_DIR, "database.db")
+#DB = "database.db"
 
 
 # ==========================

@@ -1,8 +1,12 @@
+import os
 import cv2
 
-# ruta_del_codigo_qr = r'D:\mis_proyectos\udemy\alvaro_chirou\desarrolla_aplicaciones_con_chatgpt_con_proyectos_reales\seccion_04\app\lector_qr\codigo_qr.png'
+BASE_DIR = os.path.dirname(__file__)
 
-def leer_qr(ruta_imagen):
+# Archivo de entrada para el código qr
+ruta_imagen = os.path.join(BASE_DIR, "codigo_qr.png")
+
+def leer_qr():
   img = cv2.imread(ruta_imagen)
 
   detector = cv2.QRCodeDetector()
@@ -16,5 +20,4 @@ def leer_qr(ruta_imagen):
 
 
 if __name__ == "__main__":
-  ruta = input("Ruta imagen: ")
-  leer_qr(ruta)
+  leer_qr()

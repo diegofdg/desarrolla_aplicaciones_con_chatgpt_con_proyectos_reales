@@ -1,6 +1,11 @@
+import os
 import qrcode
 
-archivo = r'D:\mis_proyectos\udemy\alvaro_chirou\desarrolla_aplicaciones_con_chatgpt_con_proyectos_reales\seccion_04\app\generador_qr\codigo_qr.png'
+BASE_DIR = os.path.dirname(__file__)
+
+# Archivo de salida para el código qr
+archivo = os.path.join(BASE_DIR, "codigo_qr.png")
+
 def generar_qr(texto, archivo_salida=archivo):
     """
     Genera un código QR a partir de un texto o URL.
